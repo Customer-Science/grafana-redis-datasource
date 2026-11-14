@@ -8,7 +8,7 @@
 # v2.2.1 release's own, checked by SHA-256: no scanner flags it, and rebuilding it needs a retired
 # toolchain. Every input is pinned (images by digest, the archive by hash), so the same commit builds
 # the same plugin.
-ARG GO_IMAGE=golang:1.27.3@sha256:f20d83a83e18dbd2a4714b8ffd4b30b287b6243962dd75608e86abcc63ba4efc
+ARG GO_IMAGE=golang:1.27.4@sha256:5e8afd493a7124a8586e134d9b532731161d4b9becf9dee5a5956b107426f93d
 ARG UNZIP_IMAGE=busybox:1.37.0@sha256:bdf57e528e45e4433820e045b29b4597825a1c9e38353532d90a01445013f82e
 
 FROM ${UNZIP_IMAGE} AS frontend
