@@ -39,8 +39,8 @@ Two branches, so the part offered upstream stays separate from the parts that on
 | Change | Why |
 |---|---|
 | Pull request 334: `grafana-plugin-sdk-go` v0.164.0 to v0.296.4, grpc v1.83.2, and three lines of Go to fit the new SDK | Brings the SDK and its dependency tree current |
-| `golang.org/x/net` v0.59.0 to v0.62.0, `klauspost/compress` v1.20.0 to v1.20.2, and OpenTelemetry v1.46.0 to v1.47.0 | Every version replaced carries advisories: x/net GO-2026-6603, GO-2026-6611, GO-2026-6612 and GO-2026-6617 (all reachable from the plugin), GO-2026-6860 and GO-2026-6866; compress GO-2026-6865 (reachable); OpenTelemetry CVE-2026-128085 |
-| A `toolchain go1.27.4` line in `go.mod` | Makes the compiler, and so the standard library, part of the source rather than an accident of the build machine |
+| `golang.org/x/net` v0.59.0 to v0.64.0, `klauspost/compress` v1.20.0 to v1.20.2, and OpenTelemetry v1.46.0 to v1.47.0 | Every version replaced carries advisories: x/net GO-2026-6603, GO-2026-6611, GO-2026-6612 and GO-2026-6617 (all reachable from the plugin), GO-2026-6860, GO-2026-6866, GO-2026-7051 and GO-2026-7052; compress GO-2026-6865 (reachable); OpenTelemetry CVE-2026-128085 |
+| A `toolchain go1.27.5` line in `go.mod` | Makes the compiler, and so the standard library, part of the source rather than an accident of the build machine |
 | Every workflow reads the toolchain with `go-version-file: go.mod`, and the Dockerfile matches | CI, the release build and local builds all link the same standard library. `main.yml`, the release workflow, asked for Go 1.19 |
 | A `govulncheck` step in CI | A reachable advisory fails the build, instead of turning up later in a scan of a shipped binary |
 
@@ -63,10 +63,10 @@ Two branches, so the part offered upstream stays separate from the parts that on
 
 ## Results
 
-- **Vulnerabilities** (measured 2026-11-14, go1.27.4). govulncheck (source mode, and binary mode on
+- **Vulnerabilities** (measured 2026-12-14, go1.27.5). govulncheck (source mode, and binary mode on
   the built binaries) and trivy report **no findings** for linux/amd64 or linux/arm64. The catalogue
   2.2.0 reports 129 per binary.
-- **Tests** (2026-11-14). `go test ./pkg/...` passes.
+- **Tests** (2026-12-14). `go test ./pkg/...` passes.
 - **Behaviour** (measured 2026-10-24, on the go1.27.3 build of the same plugin code). We ran this
   build and the signed catalogue 2.2.0 side by side:
   - **Environment:** Grafana 13.2.4, against Redis 8.2 over TLS with a verified CA and a read-only
